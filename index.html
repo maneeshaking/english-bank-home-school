@@ -5,11 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0d2038">
   <meta name="description" content="English Bank Home School — අ.පො.ස. උසස් පෙළ සඳහා අවධානයෙන් ඉගෙනීමට සැකසුණු නේවාසික අධ්‍යාපනික පරිසරයක්.">
+  <meta property="og:title" content="English Bank Home School | A/L සඳහා සූදානම් වෙමු">
+  <meta property="og:description" content="අත්දැකීම් බහුල ගුරු මණ්ඩලය, ඉගෙනීමට සැකසුණු පරිසරය සහ නේවාසික පහසුකම් එකම තැනක.">
+  <meta property="og:image" content="https://maneeshaking.github.io/english-bank-home-school/assets/hero-campus.webp">
   <title>English Bank Home School | A/L සඳහා සූදානම් වෙමු</title>
+  <link rel="icon" type="image/png" href="favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Noto+Sans+Sinhala:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="polish.css">
   <script src="script.js" defer></script>
 </head>
 <body>
@@ -17,7 +22,7 @@
   <header class="site-header" id="top">
     <div class="nav-wrap container">
       <a class="brand" href="#top" aria-label="English Bank Home School මුල් පිටුව">
-        <span class="brand-mark" aria-hidden="true">E<span>B</span></span>
+        <img class="brand-logo" src="assets/academy-emblem.webp" alt="" width="50" height="50">
         <span class="brand-type"><strong>ENGLISH BANK</strong><small>HOME SCHOOL</small></span>
       </a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="මෙනුව විවෘත කරන්න"><span></span><span></span><span></span></button>
@@ -30,7 +35,6 @@
 
   <main id="main">
     <section class="hero" aria-labelledby="hero-title">
-      <div class="hero-image" role="img" aria-label="English Bank Home School ගොඩනැගිල්ල"></div>
       <div class="hero-shade"></div>
       <div class="hero-grid container">
         <div class="hero-copy reveal">
@@ -40,7 +44,12 @@
           <p class="hero-lead">අත්දැකීම් බහුල ගුරු මණ්ඩලයක්, අවධානයෙන් ඉගෙනීමට සැකසුණු පරිසරයක් සහ දරුවන්ගේ දෛනික අවශ්‍යතා සපුරන නේවාසික පහසුකම් — එකම තැනක.</p>
           <div class="hero-actions"><a class="button button-gold" href="#learning">අපේ ඉගෙනුම් ප්‍රවේශය</a><a class="text-link" href="#teachers">ගුරු මණ්ඩලය හඳුනාගන්න <span aria-hidden="true">↗</span></a></div>
         </div>
-        <div class="hero-stamp reveal" aria-label="English Bank Academy වසර 22ක අත්දැකීම්"><strong>22<span>+</span></strong><small>වසරක<br>කීර්තිමත් ගමන</small></div>
+        <div class="hero-media reveal">
+          <div class="hero-photo-frame"><img class="hero-main-photo" src="assets/hero-campus.webp" alt="English Bank Home School ගොඩනැගිල්ල" fetchpriority="high"></div>
+          <div class="hero-photo-inset"><img src="assets/classroom.webp" alt="ආයතනයේ පන්ති කාමරය"></div>
+          <div class="hero-stamp" aria-label="English Bank Academy වසර 22ක අත්දැකීම්"><strong>22<span>+</span></strong><small>වසරක<br>කීර්තිමත් ගමන</small></div>
+          <span class="hero-media-caption">A PLACE TO LEARN • A PLACE TO GROW</span>
+        </div>
       </div>
       <a class="scroll-cue" href="#about"><span></span> පහළට යන්න</a>
     </section>
@@ -76,10 +85,10 @@
 
     <section class="campus section" id="campus" aria-labelledby="campus-title"><div class="container campus-grid"><div class="campus-copy reveal"><span class="eyebrow light">නේවාසික ජීවිතය</span><h2 id="campus-title">ඉගෙනීමට හිතකර,<br><span>සැලකිල්ලෙන් පිරුණු</span><br>දවසක්.</h2><p>දරුවන්ගේ අධ්‍යාපන ගමනට සහාය වීමට, නේවාසික පහසුකම් හා ආහාර පාන ආයතනය තුළම සපයයි.</p><div class="campus-points"><div><span aria-hidden="true">✳</span><strong>වෙන් වූ නේවාසිකාගාර</strong><p>ගැහැණු හා පිරිමි දරුවන් සඳහා වෙන වෙනම පවත්වාගෙන යයි.</p></div><div><span aria-hidden="true">✳</span><strong>විනය, ආරක්ෂාව සහ පිරිසිදුකම</strong><p>සහායක හා පිරිසිදු කිරීමේ කාර්ය මණ්ඩලයක් සමඟ නේවාසික පරිසරය පවත්වාගෙන යයි.</p></div><div><span aria-hidden="true">✳</span><strong>ආහාර සහ ආපනශාලාව</strong><p>ප්‍රධාන ආහාර වේල් තුනම ආයතනය තුළ සකස් කර සපයයි. විවේක කාලයට ආපනශාලාවක් ද ඇත.</p></div></div></div><div class="campus-photo reveal"><img src="assets/learning-space.webp" alt="ආයතනයේ අභ්‍යන්තර ඉඩකඩ" loading="lazy"><span class="photo-caption">English Bank Home School හි අභ්‍යන්තර ඉඩකඩ</span></div></div></section>
 
-    <section class="gallery section" id="explore" aria-labelledby="gallery-title"><div class="container"><div class="gallery-heading reveal"><span class="eyebrow">අපේ පරිසරය</span><h2 id="gallery-title">ඉගෙනීමට ඉඩ දෙන <span>තැන.</span></h2><p>ආයතනයේ සැබෑ දර්ශන කිහිපයක්.</p></div><div class="gallery-grid"><figure class="gallery-item gallery-wide reveal"><img src="assets/hero-campus.webp" alt="English Bank Home School ගොඩනැගිල්ල" loading="lazy"><figcaption>පාසල් ගොඩනැගිල්ල</figcaption></figure><figure class="gallery-item reveal"><img src="assets/campus-green.webp" alt="ගස් වලින් වට වූ ආයතන පරිසරය" loading="lazy"><figcaption>හරිත පරිසරය</figcaption></figure><figure class="gallery-item reveal"><img src="assets/campus-view.webp" alt="ආයතනය අවට දර්ශනය" loading="lazy"><figcaption>අවට දර්ශනය</figcaption></figure></div></div></section>
+    <section class="gallery section" id="explore" aria-labelledby="gallery-title"><div class="container"><div class="gallery-heading reveal"><span class="eyebrow">අපේ පරිසරය</span><h2 id="gallery-title">ඉගෙනීමට ඉඩ දෙන <span>තැන.</span></h2><p>ආයතනයේ සැබෑ දර්ශන කිහිපයක්.</p></div><div class="gallery-grid"><figure class="gallery-item gallery-wide reveal"><img src="assets/hero-campus.webp" alt="English Bank Home School ගොඩනැගිල්ල" loading="lazy"><figcaption>පාසල් ගොඩනැගිල්ල</figcaption></figure><figure class="gallery-item reveal"><img src="assets/campus-green.webp" alt="ගස් වලින් වට වූ ආයතන පරිසරය" loading="lazy"><figcaption>හරිත පරිසරය</figcaption></figure><figure class="gallery-item reveal"><img src="assets/campus-view.webp" alt="ආයතනය අවට දර්ශනය" loading="lazy"><figcaption>අවට දර්ශනය</figcaption></figure><figure class="gallery-item reveal"><img src="assets/academy.webp" alt="English Bank Academy උත්සව අවස්ථාවක්" loading="lazy"><figcaption>English Bank Academy</figcaption></figure></div></div></section>
 
     <section class="closing" aria-labelledby="closing-title"><div class="container closing-inner reveal"><div><span class="eyebrow light">ඊළඟ පියවර</span><h2 id="closing-title">අනාගතයට සූදානම් වීම<br><em>මෙතැනින් අරඹමු.</em></h2><p>English Bank Home School හි අධ්‍යාපනික ප්‍රවේශය, ගුරු මණ්ඩලය සහ නේවාසික පරිසරය පිළිබඳ තවත් දැනගන්න.</p></div><a class="button button-gold" href="#top">නැවත මුලට යන්න</a></div></section>
   </main>
-  <footer class="site-footer"><div class="container footer-inner"><a class="brand" href="#top" aria-label="English Bank Home School මුල් පිටුව"><span class="brand-mark" aria-hidden="true">E<span>B</span></span><span class="brand-type"><strong>ENGLISH BANK</strong><small>HOME SCHOOL</small></span></a><p>දැයේ දූ දරුවන් වෙනුවෙන් කැපවුණු අධ්‍යාපනික පරිසරයක්.</p><span>© <span id="year"></span> English Bank Home School</span></div></footer>
+  <footer class="site-footer"><div class="container footer-inner"><a class="brand" href="#top" aria-label="English Bank Home School මුල් පිටුව"><img class="brand-logo" src="assets/academy-emblem.webp" alt="" width="50" height="50"><span class="brand-type"><strong>ENGLISH BANK</strong><small>HOME SCHOOL</small></span></a><p>දැයේ දූ දරුවන් වෙනුවෙන් කැපවුණු අධ්‍යාපනික පරිසරයක්.</p><span>© <span id="year"></span> English Bank Home School</span></div></footer>
 </body>
 </html>
