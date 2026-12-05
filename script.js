@@ -22,6 +22,12 @@ if (heroVideo) {
   document.addEventListener('visibilitychange', startHeroVideo);
   window.addEventListener('pageshow', startHeroVideo);
   document.addEventListener('pointerdown', startHeroVideo, { once: true, passive: true });
+  if ('IntersectionObserver' in window) {
+    const videoObserver = new IntersectionObserver(entries => {
+      if (entries[0].isIntersecting) startHeroVideo();
+    }, { threshold: 0.1 });
+    videoObserver.observe(heroVideo);
+  }
   startHeroVideo();
 }
 
