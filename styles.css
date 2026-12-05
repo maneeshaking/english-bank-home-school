@@ -41,8 +41,14 @@ html.js .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease
 .teacher-info h3{font-size:1.24rem}
 .teacher-info>p:not(.latin-name){font-size:.97rem;line-height:1.75;min-height:0}
 .teacher-info summary,.teacher-info details p{font-size:.95rem}
-.hero-corner{animation:cornerDrift 6s ease-in-out infinite}
-@keyframes cornerDrift{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
 @media(max-width:800px){.teacher-grid{grid-template-columns:1fr}.teacher-card>img{min-height:330px}.teacher-card{min-height:330px}}
-@media(max-width:560px){.teacher-card{display:block}.teacher-card>img{height:330px;min-height:0}.hero-corner{animation:none}}
-@media(prefers-reduced-motion:reduce){.hero-corner{animation:none}}
+@media(max-width:560px){.teacher-card{display:block}.teacher-card>img{height:330px;min-height:0}}
+.hero-grid{grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:3%}
+.hero-visual{margin-left:0;padding:8px 0 58px 8px}
+@media(max-width:800px){.hero-grid{grid-template-columns:1fr;gap:35px}.hero-visual{width:min(100%,600px);margin:0 auto}}
+.pointer-glow{position:fixed;left:0;top:0;width:190px;height:190px;border-radius:50%;pointer-events:none;z-index:60;transform:translate(-50%,-50%);background:radial-gradient(circle,#69c9ff30 0,#69c9ff12 36%,transparent 72%);filter:blur(5px);opacity:0;transition:opacity .2s ease}
+.pointer-glow.is-visible{opacity:1}
+.touch-glow{position:fixed;width:24px;height:24px;border:1px solid #71ccff9c;border-radius:50%;pointer-events:none;z-index:61;transform:translate(-50%,-50%);box-shadow:0 0 25px #71ccff65;animation:touch-glow-out .6s ease-out forwards}
+@keyframes touch-glow-out{to{width:92px;height:92px;opacity:0}}
+@media(pointer:coarse){.pointer-glow{width:150px;height:150px}}
+@media(prefers-reduced-motion:reduce){.pointer-glow,.touch-glow{display:none}}

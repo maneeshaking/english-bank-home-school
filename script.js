@@ -6,9 +6,64 @@ const menuButton = document.querySelector('.menu-toggle');
 const navigation = document.querySelector('.primary-nav');
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const heroVideo = document.querySelector('.hero-video');
-if (heroVideo && reduceMotion) {
-  heroVideo.autoplay = false;
-  heroVideo.pause();
+if (heroVideo) {
+  heroVideo.muted = true;
+  heroVideo.defaultMuted = true;
+  heroVideo.playsInline = true;
+  if (reduceMotion) {
+    heroVideo.autoplay = false;
+    heroVideo.pause();
+  } else {
+    const startHeroVideo = () => heroVideo.play().catch(() => {});
+    heroVideo.addEventListener('canplay', startHeroVideo, { once: true });
+    startHeroVideo();
+  }
+}
+
+if (!reduceMotion && 'PointerEvent' in window) {
+  const glow = document.createElement('div');
+  glow.className = 'pointer-glow';
+  glow.setAttribute('aria-hidden', 'true');
+  document.body.append(glow);
+  let frame = 0;
+  let pointerX = 0;
+  let pointerY = 0;
+  let touchActive = false;
+  const moveGlow = event => {
+    pointerX = event.clientX;
+    pointerY = event.clientY;
+    glow.classList.add('is-visible');
+    if (frame) return;
+    frame = requestAnimationFrame(() => {
+      glow.style.left = `${pointerX}px`;
+      glow.style.top = `${pointerY}px`;
+      frame = 0;
+    });
+  };
+  document.addEventListener('pointermove', event => {
+    if (event.pointerType === 'mouse' || touchActive) moveGlow(event);
+  }, { passive: true });
+  document.addEventListener('pointerdown', event => {
+    moveGlow(event);
+    if (event.pointerType === 'mouse') return;
+    touchActive = true;
+    const pulse = document.createElement('span');
+    pulse.className = 'touch-glow';
+    pulse.style.left = `${event.clientX}px`;
+    pulse.style.top = `${event.clientY}px`;
+    pulse.setAttribute('aria-hidden', 'true');
+    document.body.append(pulse);
+    pulse.addEventListener('animationend', () => pulse.remove(), { once: true });
+  }, { passive: true });
+  const endTouch = event => {
+    if (event.pointerType === 'mouse') return;
+    touchActive = false;
+    glow.classList.remove('is-visible');
+  };
+  document.addEventListener('pointerup', endTouch, { passive: true });
+  document.addEventListener('pointercancel', endTouch, { passive: true });
+  document.documentElement.addEventListener('mouseleave', () => glow.classList.remove('is-visible'));
+  window.addEventListener('blur', () => glow.classList.remove('is-visible'));
 }
 
 function updateScroll() {
