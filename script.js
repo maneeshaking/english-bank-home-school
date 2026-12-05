@@ -5,6 +5,11 @@ const progress = document.querySelector('.scroll-progress');
 const menuButton = document.querySelector('.menu-toggle');
 const navigation = document.querySelector('.primary-nav');
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const heroVideo = document.querySelector('.hero-video');
+if (heroVideo && reduceMotion) {
+  heroVideo.autoplay = false;
+  heroVideo.pause();
+}
 
 function updateScroll() {
   header.classList.toggle('scrolled', window.scrollY > 16);
