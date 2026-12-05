@@ -10,14 +10,19 @@ if (heroVideo) {
   heroVideo.muted = true;
   heroVideo.defaultMuted = true;
   heroVideo.playsInline = true;
-  if (reduceMotion) {
-    heroVideo.autoplay = false;
-    heroVideo.pause();
-  } else {
-    const startHeroVideo = () => heroVideo.play().catch(() => {});
-    heroVideo.addEventListener('canplay', startHeroVideo, { once: true });
-    startHeroVideo();
-  }
+  heroVideo.controls = false;
+  const startHeroVideo = () => {
+    if (document.hidden) return;
+    heroVideo.muted = true;
+    const attempt = heroVideo.play();
+    if (attempt) attempt.catch(() => {});
+  };
+  heroVideo.addEventListener('canplay', startHeroVideo, { once: true });
+  heroVideo.addEventListener('pause', startHeroVideo);
+  document.addEventListener('visibilitychange', startHeroVideo);
+  window.addEventListener('pageshow', startHeroVideo);
+  document.addEventListener('pointerdown', startHeroVideo, { once: true, passive: true });
+  startHeroVideo();
 }
 
 if (!reduceMotion && 'PointerEvent' in window) {
